@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPTREND - About</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="styles.css?v=visual-gap-2" />
+</head>
+<body>
+  <div class="page-shell">
+    <div class="bg-streaks" aria-hidden="true"></div>
+    <nav class="nav">
+      <a href="home.html" class="brand-link flex items-center gap-3 no-underline">
+        <span class="brand-mark" aria-hidden="true"><img src="assets/logo.png" alt=""></span>
+        <span class="font-black text-xl brand-wordmark">UPTREND</span>
+      </a>
+      <div class="desktop-links flex items-center gap-7">
+        <a class="nav-link" href="home.html">Home</a>
+        <a class="nav-link" href="games.html">Games</a>
+        <a class="nav-link" href="watchlist.html">Watchlist</a>
+        <a class="nav-link" href="analytics.html">Analytics</a>
+        <a class="nav-link" href="trends.html">Trends</a>
+        <a class="nav-link" href="data.html">Data</a>
+        <a class="nav-link" href="ratings.html">Ratings</a>
+        <a class="nav-link active" href="profile.html">About</a>
+        <a class="nav-link" href="user.html">User</a>
+        <a class="nav-link" href="auth.html">Login</a>
+      </div>
+    </nav>
+
+    <main class="section">
+      <section class="panel about-hero">
+        <div class="flex flex-wrap items-center gap-5">
+          <span id="teamProfilePfp" class="team-pfp" role="img" aria-label="Owen Wang profile photo"></span>
+          <div>
+            <span class="pill pill-blue">About the creator</span>
+            <h1 class="m-0 mt-3 text-5xl font-black">About Owen Wang</h1>
+            <p class="support-text m-0 mt-2">Owner, lead developer, and founder of UPTREND.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="mt-8 about-box-grid">
+        <section class="panel">
+          <div class="flex items-center justify-between gap-4">
+            <h2 class="m-0 text-2xl font-black">Why I Made This App</h2>
+            <span class="pill pill-green"><i class="fa-solid fa-lightbulb"></i> Story</span>
+          </div>
+          <div class="about-write-box mt-5" aria-label="Why I made this app">
+            <p>I made UPTREND to help aspiring gamers discover games that are the right fit for them. The website lets users freely browse tens of thousands of games and compare titles that are active, growing, and worth paying attention to. It also shows useful details like prices, ratings, and age levels, making it easier for people to find games without wasting time searching across different sites. My goal was to make game discovery feel faster, clearer, and more organized for anyone who wants a simple way to choose what to play next.</p>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="flex items-center justify-between gap-4">
+            <h2 class="m-0 text-2xl font-black">Who I Am & My Hobbies</h2>
+            <span class="pill pill-blue"><i class="fa-solid fa-user"></i> Bio</span>
+          </div>
+          <div class="about-write-box mt-5" aria-label="Who I am and my hobbies">
+            <p>Hello, my name is Owen Wang. I am currently a sophomore in high school, and I enjoy creating apps, coding, and developing innovative ideas like this website. Outside of building projects, I like playing basketball and volleyball, hanging out with friends, listening to music, and taking lots of photos with the people around me. I enjoy projects that let me be creative while also solving real problems, which is a big reason I wanted UPTREND to feel useful, simple, and easy for anyone to use.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <span>&copy; 2026 UPTREND. Designed and developed by Owen Wang.</span>
+      <span>Game discovery, trend analytics, and player-focused recommendations.</span>
+    </footer>
+  </div>
+  <script src="firebase-web-config.js"></script>
+  <script src="firebase-seed-data.js"></script>
+  <script src="firebase-init.js?v=permissions-2"></script>
+  <script src="admin-panel.js?v=permissions-2"></script>
+  <script src="team-profile.js"></script>
+</body>
+</html>
+

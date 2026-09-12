@@ -1,0 +1,391 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPTREND - Games</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="styles.css?v=visual-gap-2" />
+</head>
+<body>
+  <div class="page-shell">
+    <div class="bg-streaks" aria-hidden="true"></div>
+    <nav class="nav">
+      <a href="home.html" class="brand-link flex items-center gap-3 no-underline">
+        <span class="brand-mark" aria-hidden="true"><img src="assets/logo.png" alt=""></span>
+        <span class="font-black text-xl brand-wordmark">UPTREND</span>
+      </a>
+      <div class="desktop-links flex items-center gap-7">
+        <a class="nav-link" href="home.html">Home</a>
+        <a class="nav-link active" href="games.html">Games</a>
+        <a class="nav-link" href="watchlist.html">Watchlist</a>
+        <a class="nav-link" href="analytics.html">Analytics</a>
+        <a class="nav-link" href="trends.html">Trends</a>
+        <a class="nav-link" href="data.html">Data</a>
+        <a class="nav-link" href="ratings.html">Ratings</a>
+        <a class="nav-link" href="profile.html">About</a>
+        <a class="nav-link" href="user.html">User</a>
+        <a class="nav-link" href="auth.html">Login</a>
+      </div>
+    </nav>
+
+    <main class="section">
+      <div class="flex flex-wrap items-end justify-between gap-5">
+        <div>
+          <span class="eyebrow"><i class="fa-solid fa-gamepad"></i> Game explorer</span>
+          <h1 class="mt-5 mb-3 text-5xl font-black">Search games by genre, price, rating, trend, and platform.</h1>
+        </div>
+      </div>
+
+      <div class="mt-8 grid-3">
+        <article class="card overflow-hidden p-0">
+          <a class="game-card-art-link" href="https://store.epicgames.com/en-US/p/fortnite" target="_blank" rel="noopener noreferrer" aria-label="Open Fortnite store page">
+            <img class="game-card-art" src="https://cdn2.unrealengine.com/fortnite-og-social-1920x1080-a5adda66fab9.jpg" alt="Fortnite key art">
+          </a>
+          <div class="p-5">
+            <span class="pill pill-green">Epic price: Free</span>
+            <h3 class="mt-4 text-2xl font-black">Fortnite</h3>
+            <p class="support-text">Cross-platform shooter and UEFN ecosystem with a strong free-to-play discovery loop.</p>
+            <div class="result-actions mt-4">
+              <a class="result-link primary" href="https://store.epicgames.com/en-US/p/fortnite" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-cart-shopping"></i> Store</a>
+              <button class="result-link" type="button"
+                data-open-video
+                data-game-title="Fortnite"
+                data-game-source-url="https://store.epicgames.com/en-US/p/fortnite"
+                data-steam-app-id=""><i class="fa-solid fa-circle-play"></i> Video</button>
+              <button class="result-link" type="button"
+                data-open-comments
+                data-game-id="fortnite-epic"
+                data-game-title="Fortnite"
+                data-game-source="Epic"
+                data-game-source-url="https://store.epicgames.com/en-US/p/fortnite"><i class="fa-regular fa-comment"></i> Comments</button>
+              <button class="result-link watchlist-toggle" type="button"
+                data-watchlist-featured
+                data-title="Fortnite"
+                data-source="Epic"
+                data-source-url="https://store.epicgames.com/en-US/p/fortnite"
+                data-review-url="https://www.ign.com/articles/2018/03/27/fortnite-battle-royale-review"
+                data-platform="Cross-platform"
+                data-price-label="Free"
+                data-rating="13+"
+                data-image-url="https://cdn2.unrealengine.com/fortnite-og-social-1920x1080-a5adda66fab9.jpg">
+                <i class="fa-regular fa-bookmark"></i> <span data-watchlist-label>Save</span>
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="card overflow-hidden p-0">
+          <a class="game-card-art-link" href="https://store.steampowered.com/app/730/CounterStrike_2/" target="_blank" rel="noopener noreferrer" aria-label="Open Counter-Strike 2 store page">
+            <img class="game-card-art" src="https://cdn.akamai.steamstatic.com/steam/apps/730/header.jpg" alt="Counter-Strike 2 Steam header art">
+          </a>
+          <div class="p-5">
+            <span class="pill pill-blue">Steam price: Free</span>
+            <h3 class="mt-4 text-2xl font-black">Counter-Strike 2</h3>
+            <p class="support-text">Competitive FPS with durable top-seller presence and strong esports-driven retention.</p>
+            <div class="result-actions mt-4">
+              <a class="result-link primary" href="https://store.steampowered.com/app/730/CounterStrike_2/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-cart-shopping"></i> Store</a>
+              <button class="result-link" type="button"
+                data-open-video
+                data-game-title="Counter-Strike 2"
+                data-game-source-url="https://store.steampowered.com/app/730/CounterStrike_2/"
+                data-steam-app-id="730"><i class="fa-solid fa-circle-play"></i> Video</button>
+              <button class="result-link" type="button"
+                data-open-comments
+                data-game-id="counter-strike-2"
+                data-game-title="Counter-Strike 2"
+                data-game-source="Steam"
+                data-game-source-url="https://store.steampowered.com/app/730/CounterStrike_2/"><i class="fa-regular fa-comment"></i> Comments</button>
+              <button class="result-link watchlist-toggle" type="button"
+                data-watchlist-featured
+                data-title="Counter-Strike 2"
+                data-source="Steam"
+                data-source-url="https://store.steampowered.com/app/730/CounterStrike_2/"
+                data-review-url="https://store.steampowered.com/app/730/CounterStrike_2/#app_reviews_hash"
+                data-platform="PC"
+                data-price-label="Free"
+                data-rating="16+"
+                data-image-url="https://cdn.akamai.steamstatic.com/steam/apps/730/header.jpg">
+                <i class="fa-regular fa-bookmark"></i> <span data-watchlist-label>Save</span>
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="card overflow-hidden p-0">
+          <a class="game-card-art-link" href="https://store.steampowered.com/app/1086940/Baldurs_Gate_3/" target="_blank" rel="noopener noreferrer" aria-label="Open Baldur's Gate 3 store page">
+            <img class="game-card-art" src="https://cdn.akamai.steamstatic.com/steam/apps/1086940/header.jpg" alt="Baldur's Gate 3 Steam header art">
+          </a>
+          <div class="p-5">
+            <span class="pill pill-amber">Steam price: $59.99</span>
+            <h3 class="mt-4 text-2xl font-black">Baldur's Gate 3</h3>
+            <p class="support-text">Premium CRPG benchmark with strong reviews, deep roleplaying systems, and long-tail community strength.</p>
+            <div class="result-actions mt-4">
+              <a class="result-link primary" href="https://store.steampowered.com/app/1086940/Baldurs_Gate_3/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-cart-shopping"></i> Store</a>
+              <button class="result-link" type="button"
+                data-open-video
+                data-game-title="Baldur's Gate 3"
+                data-game-source-url="https://store.steampowered.com/app/1086940/Baldurs_Gate_3/"
+                data-steam-app-id="1086940"><i class="fa-solid fa-circle-play"></i> Video</button>
+              <button class="result-link" type="button"
+                data-open-comments
+                data-game-id="baldurs-gate-3"
+                data-game-title="Baldur's Gate 3"
+                data-game-source="Steam"
+                data-game-source-url="https://store.steampowered.com/app/1086940/Baldurs_Gate_3/"><i class="fa-regular fa-comment"></i> Comments</button>
+              <button class="result-link watchlist-toggle" type="button"
+                data-watchlist-featured
+                data-title="Baldur's Gate 3"
+                data-source="Steam"
+                data-source-url="https://store.steampowered.com/app/1086940/Baldurs_Gate_3/"
+                data-review-url="https://store.steampowered.com/app/1086940/Baldurs_Gate_3/#app_reviews_hash"
+                data-platform="PC"
+                data-price-label="$59.99"
+                data-rating="18+"
+                data-image-url="https://cdn.akamai.steamstatic.com/steam/apps/1086940/header.jpg">
+                <i class="fa-regular fa-bookmark"></i> <span data-watchlist-label>Save</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <section class="panel mt-8" aria-label="Comprehensive game search and sorting">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="m-0 text-2xl font-black">Game Search</h2>
+            <p class="support-text m-0 mt-1">Browse the full game catalog with source links, prices, ratings, age levels, platforms, and filters for finding games faster.</p>
+          </div>
+          <span id="catalogCount" class="pill pill-blue">Loading catalog</span>
+        </div>
+        <div class="search-topic mt-6">
+          <div class="field">
+            <label for="titleSearch">Search topic</label>
+            <input id="titleSearch" class="input" type="search" placeholder="Search Minecraft, Elden Ring, Fortnite, or /craft|fortnite/i..." autocomplete="off">
+            <p id="searchModeHint" class="regex-status" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="sortFilter">Sort by</label>
+            <select id="sortFilter" class="select">
+              <option value="trend">Trend growth</option>
+              <option value="reviews">User reviews</option>
+              <option value="discount">Biggest discount</option>
+              <option value="deck">Steam Deck compatibility</option>
+              <option value="release">Newest release</option>
+              <option value="priceLow">Price: low to high</option>
+              <option value="priceHigh">Price: high to low</option>
+              <option value="title">Title A-Z</option>
+              <option value="rating">Age rating</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-topics mt-5">
+          <details class="filter-topic">
+            <summary><span><i class="fa-solid fa-layer-group"></i> Core</span></summary>
+            <div class="topic-body">
+              <div class="field">
+                <label for="genreFilter">Genre</label>
+                <select id="genreFilter" class="select"><option value="all">All genres</option></select>
+              </div>
+              <div class="field">
+                <label for="tagFilter">Tag</label>
+                <select id="tagFilter" class="select"><option value="all">All tags</option></select>
+              </div>
+              <div class="field">
+                <label for="forecastFilter">Trend</label>
+                <select id="forecastFilter" class="select">
+                  <option value="all">All trends</option>
+                  <option value="Rising">Rising</option>
+                  <option value="Stable">Stable</option>
+                  <option value="Watch">Watch</option>
+                  <option value="Cooling">Cooling</option>
+                </select>
+              </div>
+            </div>
+          </details>
+
+          <details class="filter-topic">
+            <summary><span><i class="fa-solid fa-store"></i> Store</span></summary>
+            <div class="topic-body">
+              <div class="field">
+                <label for="platformFilter">Platform</label>
+                <select id="platformFilter" class="select"><option value="all">All platforms</option></select>
+              </div>
+              <div class="field">
+                <label for="priceRangePreset">Price range</label>
+                <select id="priceRangePreset" class="select">
+                  <option value="all">Any price</option>
+                  <option value="free">Free</option>
+                  <option value="under10">Under $10</option>
+                  <option value="10to25">$10 to $25</option>
+                  <option value="25to50">$25 to $50</option>
+                  <option value="50plus">$50+</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="field">
+                  <label for="minPrice">Min</label>
+                  <input id="minPrice" class="input" type="number" min="0" max="100" step="1" value="0">
+                </div>
+                <div class="field">
+                  <label for="maxPrice">Max</label>
+                  <input id="maxPrice" class="input" type="number" min="0" max="100" step="1" value="80">
+                </div>
+              </div>
+              <label class="check-pill"><input id="freeOnly" type="checkbox"> Free</label>
+              <label class="check-pill"><input id="premiumOnly" type="checkbox"> Paid</label>
+              <label class="check-pill"><input id="discountOnly" type="checkbox"> Discounted</label>
+            </div>
+          </details>
+
+          <details class="filter-topic">
+            <summary><span><i class="fa-solid fa-users"></i> Audience</span></summary>
+            <div class="topic-body">
+              <div class="filter-strip">
+                <label class="check-pill"><input class="age-check" type="checkbox" value="13+" checked> 13+</label>
+                <label class="check-pill"><input class="age-check" type="checkbox" value="16+" checked> 16+</label>
+                <label class="check-pill"><input class="age-check" type="checkbox" value="18+" checked> 18+</label>
+              </div>
+              <div class="field">
+                <label for="playerModeFilter">Mode</label>
+                <select id="playerModeFilter" class="select">
+                  <option value="all">All modes</option>
+                  <option value="Single-player">Single-player</option>
+                  <option value="Multi-player">Multi-player</option>
+                  <option value="Co-op">Co-op</option>
+                  <option value="Online PvP">Online PvP</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="reviewFilter">Reviews</label>
+                <select id="reviewFilter" class="select">
+                  <option value="all">All reviews</option>
+                  <option value="Overwhelmingly Positive">Overwhelmingly Positive</option>
+                  <option value="Very Positive">Very Positive</option>
+                  <option value="Mostly Positive">Mostly Positive</option>
+                  <option value="Mixed">Mixed</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="contentSafetyFilter">Content safety</label>
+                <select id="contentSafetyFilter" class="select">
+                  <option value="safe">Safe only</option>
+                  <option value="both">Safe + NSFW</option>
+                  <option value="nsfw">NSFW only</option>
+                </select>
+              </div>
+            </div>
+          </details>
+
+          <details class="filter-topic">
+            <summary><span><i class="fa-solid fa-sliders"></i> Advanced</span></summary>
+            <div class="topic-body">
+              <div class="field">
+                <label for="deckFilter">Steam Deck</label>
+                <select id="deckFilter" class="select">
+                  <option value="all">All Deck statuses</option>
+                  <option value="Verified">Verified</option>
+                  <option value="Playable">Playable</option>
+                  <option value="Unsupported">Unsupported</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="osFilter">OS</label>
+                <select id="osFilter" class="select">
+                  <option value="all">All OS</option>
+                  <option value="Windows">Windows</option>
+                  <option value="macOS">macOS</option>
+                  <option value="SteamOS + Linux">SteamOS + Linux</option>
+                </select>
+              </div>
+              <label class="check-pill"><input id="vrOnly" type="checkbox"> VR</label>
+              <label class="check-pill"><input id="achievementsOnly" type="checkbox"> Achievements</label>
+              <label class="check-pill"><input id="cloudOnly" type="checkbox"> Cloud saves</label>
+            </div>
+          </details>
+        </div>
+
+        <div id="catalogList" class="catalog-list mt-6"></div>
+      </section>
+
+      <section id="gameCommentsPanel" class="panel mt-8" hidden>
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <span class="eyebrow"><i class="fa-regular fa-comments"></i> Game thread</span>
+            <h2 id="commentsGameTitle" class="m-0 mt-4 text-3xl font-black">Game comments</h2>
+            <p id="commentsGameMeta" class="support-text m-0 mt-2">Open a game comment thread from above.</p>
+          </div>
+        </div>
+
+        <div class="comments-layout mt-6">
+          <div>
+            <div id="commentsEmpty" class="card">
+              <h3 class="m-0 text-xl font-black">No comments yet</h3>
+              <p class="support-text mb-0 mt-3">Start the thread when you have something helpful to say about this game.</p>
+            </div>
+            <div id="commentsList" class="comments-list"></div>
+          </div>
+
+          <div class="comment-composer">
+            <p id="commentsLoginPrompt" class="support-text m-0">Log in to leave a comment. Everyone can still read the thread.</p>
+            <div class="field mt-4">
+              <label for="commentMessage">Your comment</label>
+              <textarea id="commentMessage" class="input comment-textarea" rows="6" placeholder="Share what stands out about this game, whether it feels like it is rising, cooling, or worth watching."></textarea>
+            </div>
+            <button id="postCommentButton" class="btn-primary mt-4" type="button"><i class="fa-solid fa-paper-plane"></i> Post comment</button>
+            <p id="commentsStatus" class="support-text mt-4 account-status"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <span>&copy; 2026 UPTREND. Designed and developed by Owen Wang.</span>
+      <span>Game discovery, trend analytics, and player-focused recommendations.</span>
+    </footer>
+  </div>
+  <script src="firebase-web-config.js"></script>
+  <script src="firebase-seed-data.js"></script>
+  <script src="firebase-init.js?v=permissions-2"></script>
+  <script src="admin-panel.js?v=permissions-2"></script>
+  <script src="watchlist-storage.js"></script>
+  <script src="steam-extra-catalog.js"></script>
+  <script src="wikidata-extra-catalog.js"></script>
+  <script src="games-catalog.js"></script>
+  <script src="avatar-utils.js"></script>
+  <script src="game-comments.js"></script>
+  <script>
+    const featuredButtons = document.querySelectorAll("[data-watchlist-featured]");
+    const featuredGameFromButton = (button) => ({
+      title: button.dataset.title,
+      source: button.dataset.source,
+      sourceUrl: button.dataset.sourceUrl,
+      reviewUrl: button.dataset.reviewUrl,
+      platform: button.dataset.platform,
+      priceLabel: button.dataset.priceLabel,
+      rating: button.dataset.rating,
+      imageUrl: button.dataset.imageUrl
+    });
+
+    featuredButtons.forEach((button) => {
+      const game = featuredGameFromButton(button);
+      button.dataset.watchId = window.watchlistStore.buildId(game);
+      button.setAttribute("data-watchlist-button", "");
+      button.addEventListener("click", () => {
+        window.watchlistStore.toggle(game);
+        window.watchlistStore.syncWatchlistButtons(document);
+      });
+    });
+
+    window.watchlistStore.syncWatchlistButtons(document);
+  </script>
+</body>
+</html>
+

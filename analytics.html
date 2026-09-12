@@ -1,0 +1,196 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPTREND - Analytics</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="styles.css?v=visual-gap-2" />
+</head>
+<body class="dashboard-page">
+  <div class="page-shell">
+    <div class="bg-streaks" aria-hidden="true"></div>
+    <nav class="nav">
+      <a href="home.html" class="brand-link flex items-center gap-3 no-underline">
+        <span class="brand-mark" aria-hidden="true"><img src="assets/logo.png" alt=""></span>
+        <span class="font-black text-xl brand-wordmark">UPTREND</span>
+      </a>
+      <div class="desktop-links flex items-center gap-7">
+        <a class="nav-link" href="home.html">Home</a>
+        <a class="nav-link" href="games.html">Games</a>
+        <a class="nav-link" href="watchlist.html">Watchlist</a>
+        <a class="nav-link active" href="analytics.html">Analytics</a>
+        <a class="nav-link" href="trends.html">Trends</a>
+        <a class="nav-link" href="data.html">Data</a>
+        <a class="nav-link" href="ratings.html">Ratings</a>
+        <a class="nav-link" href="profile.html">About</a>
+        <a class="nav-link" href="user.html">User</a>
+        <a class="nav-link" href="auth.html">Login</a>
+      </div>
+    </nav>
+
+    <main class="section">
+      <div class="grid-2 items-center gap-6">
+        <div>
+          <span class="eyebrow"><i class="fa-solid fa-gauge"></i> Player analytics</span>
+          <h1 class="mt-5 mb-3 text-4xl font-black">Analytics based on what the player does.</h1>
+          <p class="lead">This page focuses on user behavior: searches, filters, game clicks, watchlist actions, video opens, price interest, favorite genres, and the games each player seems most interested in.</p>
+        </div>
+        <section class="panel analytics-explain">
+          <div class="mt-5 analytics-simple-list">
+            <div><b>Searches</b><span>what the player types, filters, and looks for most.</span></div>
+            <div><b>Clicks</b><span>which games, stores, videos, reviews, and watchlist actions they use.</span></div>
+            <div><b>Interests</b><span>genres, tags, platforms, and prices that match the player.</span></div>
+            <div><b>Trends</b><span>games recommended from the player's activity, not general data stats.</span></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="mt-10 grid-3">
+        <div class="card">
+          <div class="stat"><strong id="analyticsTotalGames">0</strong><span>Total tracked player actions</span></div>
+        </div>
+        <div class="card">
+          <div class="stat"><strong id="analyticsCoverageScore">0</strong><span>Searches and filters used</span></div>
+        </div>
+        <div class="card">
+          <div class="stat"><strong id="analyticsBestSource">Loading</strong><span id="analyticsActionSummary">Finding this player's strongest interest.</span></div>
+        </div>
+      </div>
+
+      <section class="panel mt-8">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="m-0 text-2xl font-black">Your Searches, Clicks, Interests, and Platforms</h2>
+          </div>
+        </div>
+        <div class="analytics-health-grid mt-5">
+          <div>
+            <strong id="analyticsUserSearches">0</strong>
+            <p>Searches and filters you used on the games page.</p>
+          </div>
+          <div>
+            <strong id="analyticsUserActions">0</strong>
+            <p>Store, video, review, comment, and watchlist actions.</p>
+          </div>
+          <div>
+            <strong id="analyticsUserTopInterest">None yet</strong>
+            <p>Your strongest game interest based on what you opened.</p>
+          </div>
+          <div>
+            <strong id="analyticsUserTopPlatform">None yet</strong>
+            <p>The platform showing up most in your activity.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel mt-8">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="m-0 text-2xl font-black">Your Price Ranges, Discounts, and Game Spending</h2>
+          </div>
+        </div>
+        <div class="analytics-health-grid mt-5">
+          <div>
+            <strong id="analyticsUserAvgPrice">0</strong>
+            <p>Average current price from games you opened or saved.</p>
+          </div>
+          <div>
+            <strong id="analyticsUserAvgOriginalPrice">0</strong>
+            <p>Average original price when a discount can be estimated.</p>
+          </div>
+          <div>
+            <strong id="analyticsUserAvgDiscount">0%</strong>
+            <p>Average discount from discounted games you interacted with.</p>
+          </div>
+          <div>
+            <strong id="analyticsUserTopPriceRange">None yet</strong>
+            <p>Your most used price range from searches and game clicks.</p>
+          </div>
+        </div>
+        <div id="analyticsPriceRanges" class="mt-5 analytics-chip-list"></div>
+      </section>
+
+      <section class="panel mt-8">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <h2 class="m-0 text-2xl font-black">Your Activity Graphs: Searches, Actions, and Interests</h2>
+        </div>
+        <div class="analytics-visual-grid mt-5">
+          <article class="analytics-chart-card">
+            <canvas id="analyticsLineChart" class="analytics-chart-canvas" aria-label="Trend movement line chart"></canvas>
+            <p id="analyticsLineCaption">Your recent search activity</p>
+          </article>
+          <article class="analytics-chart-card">
+            <canvas id="analyticsBarChart" class="analytics-chart-canvas" aria-label="Player action mix bar chart"></canvas>
+            <p id="analyticsBarCaption">Your action mix</p>
+          </article>
+          <article class="analytics-chart-card">
+            <canvas id="analyticsPieChart" class="analytics-chart-canvas" aria-label="Player interest pie chart"></canvas>
+            <p id="analyticsPieCaption">Your interest mix</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel mt-8">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <h2 class="m-0 text-2xl font-black">Trending Game Snapshots Matched to Your Activity</h2>
+        </div>
+        <div id="analyticsImageStrip" class="analytics-image-strip mt-5"></div>
+      </section>
+
+      <section class="panel mt-8">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="m-0 text-2xl font-black">Live Moving Graph of Your Player Signals</h2>
+          </div>
+        </div>
+        <div class="analytics-live-grid mt-5">
+          <article class="analytics-pulse-card">
+            <canvas id="analyticsPulseChart" class="analytics-pulse-canvas" aria-label="Dynamic game activity graph"></canvas>
+          </article>
+          <div id="analyticsGameMosaic" class="analytics-game-mosaic"></div>
+        </div>
+      </section>
+
+      <section class="panel mt-8">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <h2 class="m-0 text-2xl font-black">Plain Explanation of Your Player Activity</h2>
+        </div>
+        <div id="analyticsInsights" class="mt-4 analytics-meaning-grid"></div>
+      </section>
+
+      <div class="mt-8">
+        <section class="panel">
+          <h2 class="m-0 text-2xl font-black">Trending Games Matched to Your Interests</h2>
+          <div id="analyticsTrendSeeds" class="mt-4 analytics-ranked-list"></div>
+        </section>
+      </div>
+
+      <section class="panel mt-8">
+        <h2 class="m-0 text-2xl font-black">Full Summary of This Player's Analytics</h2>
+        <p id="analyticsPlainSummary" class="lead mt-4 mb-0">Loading player analytics...</p>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <span>&copy; 2026 UPTREND. Designed and developed by Owen Wang.</span>
+      <span>Game discovery, trend analytics, and player-focused recommendations.</span>
+    </footer>
+  </div>
+  <script src="firebase-web-config.js"></script>
+  <script src="firebase-seed-data.js"></script>
+  <script src="game-visual-refresh.js?v=personal-visuals-1"></script>
+  <script src="firebase-init.js?v=permissions-2"></script>
+  <script src="admin-panel.js?v=permissions-2"></script>
+  <script src="analytics-page.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,147 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPTREND - Trends</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="styles.css?v=visual-gap-2" />
+</head>
+<body class="dashboard-page">
+  <div class="page-shell">
+    <div class="bg-streaks" aria-hidden="true"></div>
+    <nav class="nav">
+      <a href="home.html" class="brand-link flex items-center gap-3 no-underline">
+        <span class="brand-mark" aria-hidden="true"><img src="assets/logo.png" alt=""></span>
+        <span class="font-black text-xl brand-wordmark">UPTREND</span>
+      </a>
+      <div class="desktop-links flex items-center gap-7">
+        <a class="nav-link" href="home.html">Home</a>
+        <a class="nav-link" href="games.html">Games</a>
+        <a class="nav-link" href="watchlist.html">Watchlist</a>
+        <a class="nav-link" href="analytics.html">Analytics</a>
+        <a class="nav-link active" href="trends.html">Trends</a>
+        <a class="nav-link" href="data.html">Data</a>
+        <a class="nav-link" href="ratings.html">Ratings</a>
+        <a class="nav-link" href="profile.html">About</a>
+        <a class="nav-link" href="user.html">User</a>
+        <a class="nav-link" href="auth.html">Login</a>
+      </div>
+    </nav>
+
+    <main class="section">
+      <div class="grid-2 items-center gap-6">
+        <div>
+          <span class="eyebrow"><i class="fa-solid fa-arrow-trend-up"></i> Personalized trend dashboard</span>
+          <h1 class="mt-5 mb-3 text-4xl font-black">The clearest games to watch right now.</h1>
+          <p class="lead">UPTREND ranks rising games by momentum, breakout strength, and your own browsing behavior, so viewers can quickly understand what is hot and why it matters.</p>
+        </div>
+        <section class="panel analytics-explain">
+          <div class="mt-5 analytics-simple-list">
+            <div><b>Momentum</b><span>fastest weekly and monthly movement.</span></div>
+            <div><b>Match</b><span>how closely each trend fits the viewer.</span></div>
+            <div><b>Breakout</b><span>games most likely to keep gaining attention.</span></div>
+            <div><b>Risk</b><span>cooling trends separated from stronger picks.</span></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel mt-8">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="m-0 text-2xl font-black">Scrollable Rail of 20 Trending Games</h2>
+          </div>
+          <div class="trend-rail-controls">
+            <button id="trendRailPrev" class="result-link" type="button" aria-label="Scroll trending games left"><i class="fa-solid fa-chevron-left"></i></button>
+            <button id="trendRailNext" class="result-link" type="button" aria-label="Scroll trending games right"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+        </div>
+        <div id="trendRailViewport" class="trend-rail-viewport mt-5" tabindex="0" aria-label="Draggable trending games rail">
+          <div id="trendRailTrack" class="trend-rail-track"></div>
+        </div>
+      </section>
+
+      <section class="panel mt-8">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="m-0 text-2xl font-black">Your Top Interest, Momentum, and Trend Risk</h2>
+          </div>
+        </div>
+        <div class="analytics-health-grid mt-5">
+          <div>
+            <strong id="trendTopInterest">None yet</strong>
+            <p>Strongest viewer interest from recent activity.</p>
+          </div>
+          <div>
+            <strong id="trendAvgMomentum">0%</strong>
+            <p>Average monthly growth of matched picks.</p>
+          </div>
+          <div>
+            <strong id="trendBreakoutCount">0</strong>
+            <p>High-opportunity games worth watching.</p>
+          </div>
+          <div>
+            <strong id="trendCoolingCount">0</strong>
+            <p>Cooling trends shown with lower urgency.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel mt-8">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <h2 class="m-0 text-2xl font-black">Graphs for Momentum, Genres, and Breakouts</h2>
+        </div>
+        <div class="analytics-visual-grid mt-5">
+          <article class="analytics-chart-card">
+            <canvas id="trendMomentumChart" class="analytics-chart-canvas" aria-label="Trend momentum line chart"></canvas>
+            <p>Monthly momentum</p>
+          </article>
+          <article class="analytics-chart-card">
+            <canvas id="trendGenreChart" class="analytics-chart-canvas" aria-label="Trending genre bar chart"></canvas>
+            <p>Trending genre strength</p>
+          </article>
+          <article class="analytics-chart-card">
+            <canvas id="trendBreakoutChart" class="analytics-chart-canvas" aria-label="Breakout pie chart"></canvas>
+            <p>Breakout vs stable vs cooling</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel mt-8">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <h2 class="m-0 text-2xl font-black">Trending Game Cards Ranked for You</h2>
+        </div>
+        <div id="trendCards" class="mt-5 trend-card-grid"></div>
+      </section>
+
+      <section class="panel mt-8">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <h2 class="m-0 text-2xl font-black">Simple Explanation of How Trends Are Ranked</h2>
+        </div>
+        <div id="trendLogicList" class="mt-5 analytics-meaning-grid"></div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <span>&copy; 2026 UPTREND. Designed and developed by Owen Wang.</span>
+      <span>Game discovery, trend analytics, and player-focused recommendations.</span>
+    </footer>
+  </div>
+  <script src="firebase-web-config.js"></script>
+  <script src="firebase-seed-data.js"></script>
+  <script src="game-visual-refresh.js?v=personal-visuals-1"></script>
+  <script src="firebase-init.js?v=permissions-2"></script>
+  <script src="admin-panel.js?v=permissions-2"></script>
+  <script src="watchlist-storage.js"></script>
+  <script src="trends-firebase.js"></script>
+</body>
+</html>
+

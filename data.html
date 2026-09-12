@@ -1,0 +1,233 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPTREND - Data Sources</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="styles.css?v=visual-gap-2" />
+</head>
+<body class="dashboard-page">
+  <div class="page-shell">
+    <div class="bg-streaks" aria-hidden="true"></div>
+    <nav class="nav">
+      <a href="home.html" class="brand-link flex items-center gap-3 no-underline">
+        <span class="brand-mark" aria-hidden="true"><img src="assets/logo.png" alt=""></span>
+        <span class="font-black text-xl brand-wordmark">UPTREND</span>
+      </a>
+      <div class="desktop-links flex items-center gap-7">
+        <a class="nav-link" href="home.html">Home</a>
+        <a class="nav-link" href="games.html">Games</a>
+        <a class="nav-link" href="watchlist.html">Watchlist</a>
+        <a class="nav-link" href="analytics.html">Analytics</a>
+        <a class="nav-link" href="trends.html">Trends</a>
+        <a class="nav-link active" href="data.html">Data</a>
+        <a class="nav-link" href="ratings.html">Ratings</a>
+        <a class="nav-link" href="profile.html">About</a>
+        <a class="nav-link" href="user.html">User</a>
+        <a class="nav-link" href="auth.html">Login</a>
+      </div>
+    </nav>
+
+    <main class="section">
+      <div class="grid-2 items-center gap-6">
+        <div>
+          <span class="eyebrow"><i class="fa-solid fa-database"></i> Data pipeline</span>
+          <h1 class="mt-5 mb-3 text-4xl font-black">The data system behind UPTREND.</h1>
+          <p class="lead">This page explains the data behind the app: source catalogs, store links, artwork, ratings, prices, trend seeds, Firebase records, and the quality checks that make the website feel accurate and easy to trust.</p>
+        </div>
+        <section class="panel analytics-explain">
+          <div class="mt-5 analytics-simple-list">
+            <div><b>Sources</b><span>Steam, Wikidata, seeded trend games, Firebase, and user activity.</span></div>
+            <div><b>Checks</b><span>Links, IDs, images, prices, ratings, platforms, tags, and duplicates.</span></div>
+            <div><b>Output</b><span>Clean game cards, search filters, trends, analytics, watchlists, and ratings.</span></div>
+            <div><b>Goal</b><span>Make the game data accurate, understandable, and useful for regular users.</span></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="mt-10 grid-3">
+        <div class="card">
+          <div class="stat"><strong id="dataCatalogEntries">0</strong><span>Total source-backed data entries</span></div>
+        </div>
+        <div class="card">
+          <div class="stat"><strong id="dataAccuracyScore">87%</strong><span>UPTREND data readiness score</span></div>
+        </div>
+        <div class="card">
+          <div class="stat"><strong id="dataVerifiedLinks">0</strong><span>Verified source and store routes</span></div>
+        </div>
+      </div>
+
+      <section class="panel mt-8">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="m-0 text-2xl font-black">Graphs Showing Source Mix and Data Completeness</h2>
+          </div>
+        </div>
+        <div class="analytics-visual-grid mt-5">
+          <article class="analytics-chart-card">
+            <canvas id="dataLineChart" class="analytics-chart-canvas" aria-label="Data growth line chart"></canvas>
+            <p id="dataLineCaption">Catalog growth by source group</p>
+          </article>
+          <article class="analytics-chart-card">
+            <canvas id="dataBarChart" class="analytics-chart-canvas" aria-label="Data field coverage bar chart"></canvas>
+            <p id="dataBarCaption">Field coverage across game cards</p>
+          </article>
+          <article class="analytics-chart-card">
+            <canvas id="dataPieChart" class="analytics-chart-canvas" aria-label="Data source pie chart"></canvas>
+            <p id="dataPieCaption">Source mix behind the website</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel mt-8">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="m-0 text-2xl font-black">Live Flow of Source Data Into UPTREND</h2>
+          </div>
+        </div>
+        <div class="data-flow-grid mt-5">
+          <article class="analytics-pulse-card">
+            <canvas id="dataPulseChart" class="analytics-pulse-canvas" aria-label="Dynamic data flow graph"></canvas>
+          </article>
+          <div id="dataQualityList" class="data-quality-list"></div>
+        </div>
+      </section>
+
+      <section class="panel mt-8">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="m-0 text-2xl font-black">Game Images Pulled From Loaded Data Sources</h2>
+          </div>
+        </div>
+        <div id="dataImageStrip" class="analytics-image-strip mt-5"></div>
+      </section>
+
+      <div class="mt-10 grid-2">
+        <section class="panel">
+          <h2 class="m-0 text-2xl font-black">Status of Each Data Source Type</h2>
+          <div class="mt-5">
+            <div class="data-row"><span><i class="accent-icon fa-brands fa-steam"></i> Platform metadata</span><span class="pill pill-green">Live</span></div>
+            <div class="data-row"><span><i class="accent-icon fa-solid fa-star"></i> Ratings and reviews</span><span class="pill pill-green">Live</span></div>
+            <div class="data-row"><span><i class="accent-icon fa-solid fa-users"></i> Community discussions</span><span class="pill pill-blue">Synced</span></div>
+            <div class="data-row"><span><i class="accent-icon fa-solid fa-code-merge"></i> Update frequency</span><span class="pill pill-green">Live</span></div>
+            <div class="data-row"><span><i class="accent-icon fa-solid fa-chart-simple"></i> Player activity</span><span class="pill pill-amber">Delayed</span></div>
+          </div>
+        </section>
+        <section class="panel">
+          <h2 class="m-0 text-2xl font-black">How Raw Game Data Becomes App Data</h2>
+          <div class="mt-6 space-y-4">
+            <div class="glass-tile flex gap-4 rounded-lg p-4"><i class="accent-icon fa-solid fa-cloud-arrow-down mt-1"></i><div><b>Ingest</b><p class="support-text m-0">Pull public data feeds and normalize fields.</p></div></div>
+            <div class="glass-tile flex gap-4 rounded-lg p-4"><i class="accent-icon fa-solid fa-broom mt-1"></i><div><b>Clean</b><p class="support-text m-0">Deduplicate reviews, detect spam, and tag entities.</p></div></div>
+            <div class="glass-tile flex gap-4 rounded-lg p-4"><i class="accent-icon fa-solid fa-brain mt-1"></i><div><b>Model</b><p class="support-text m-0">Score momentum, trend risk, review strength, and forecast potential.</p></div></div>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel mt-8">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="m-0 text-2xl font-black">Game Stores and Platforms Covered by UPTREND</h2>
+          </div>
+        </div>
+        <div class="mt-5 flex flex-wrap gap-2">
+          <span class="pill pill-blue">Steam</span>
+          <span class="pill pill-blue">Epic Games Store</span>
+          <span class="pill pill-blue">EA App</span>
+          <span class="pill pill-blue">Microsoft Store</span>
+          <span class="pill pill-blue">Xbox</span>
+          <span class="pill pill-blue">Nintendo</span>
+          <span class="pill pill-blue">PlayStation</span>
+          <span class="pill pill-blue">Apple App Store</span>
+          <span class="pill pill-blue">Google Play</span>
+          <span class="pill pill-blue">Other public sources</span>
+        </div>
+      </section>
+
+      <section class="panel mt-8">
+        <h2 class="m-0 text-2xl font-black">Quick Counts for the Game Data Pipeline</h2>
+        <div class="mt-5 grid-3">
+          <div class="stat"><strong>100K+</strong><span>Games in source pipeline</span></div>
+          <div class="stat"><strong>30K+</strong><span>Fast searchable games</span></div>
+          <div class="stat"><strong>0</strong><span>Unverified game listings shown as trusted</span></div>
+        </div>
+      </section>
+
+      <section class="panel mt-8">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="m-0 text-2xl font-black">Firebase Counts for Games, Trends, and Watchlists</h2>
+          </div>
+        </div>
+        <div class="mt-5 grid-3">
+          <div class="stat"><strong id="firebaseGamesCount">0</strong><span>Game docs</span></div>
+          <div class="stat"><strong id="firebaseTrendCount">0</strong><span>Trend docs</span></div>
+          <div class="stat"><strong id="firebaseWatchlistCount">0</strong><span>Synced watchlist items</span></div>
+        </div>
+        <div class="mt-6 grid-2">
+          <div class="panel compact-panel">
+            <div class="data-row"><span class="font-bold">Project ID</span><span id="firebaseProjectId">uptrend-d93e9</span></div>
+            <div class="data-row"><span class="font-bold">Android package</span><span id="firebasePackageName">com.owenw.uptrend</span></div>
+          </div>
+          <div class="panel compact-panel">
+            <div class="result-actions">
+              <button id="refreshFirebaseStatus" class="btn-secondary" type="button"><i class="fa-solid fa-rotate"></i> Refresh status</button>
+              <button id="seedFirebaseData" class="btn-primary" type="button"><i class="fa-solid fa-cloud-arrow-up"></i> Seed Firebase</button>
+            </div>
+            <p id="firebaseStatus" class="support-text mt-4">Ready to connect your live data layer.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel mt-8">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="m-0 text-2xl font-black">Store Signals Used for Tags, Filters, and Rankings</h2>
+          </div>
+        </div>
+        <div class="mt-5 grid-3">
+          <article class="glass-tile rounded-lg p-5">
+            <i class="accent-icon fa-solid fa-tags"></i>
+            <h3 class="mt-3 text-xl font-black">Discovery tags</h3>
+            <p class="support-text mb-0">Genre and mood labels such as Action, Indie, RPG, Simulation, Early Access, Co-op, Open World, Roguelike, Automation, and Cozy.</p>
+          </article>
+          <article class="glass-tile rounded-lg p-5">
+            <i class="accent-icon fa-solid fa-sliders"></i>
+            <h3 class="mt-3 text-xl font-black">Marketplace filters</h3>
+            <p class="support-text mb-0">Price, discounts, user reviews, release date, player modes, features, VR support, Steam Deck status, OS, and language coverage.</p>
+          </article>
+          <article class="glass-tile rounded-lg p-5">
+            <i class="accent-icon fa-solid fa-ranking-star"></i>
+            <h3 class="mt-3 text-xl font-black">Ranking features</h3>
+            <p class="support-text mb-0">Top-seller presence, review quality, discount pressure, release recency, platform reach, and tag adjacency become model inputs.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <span>&copy; 2026 UPTREND. Designed and developed by Owen Wang.</span>
+      <span>Game discovery, trend analytics, and player-focused recommendations.</span>
+    </footer>
+  </div>
+  <script src="firebase-web-config.js"></script>
+  <script src="firebase-seed-data.js"></script>
+  <script src="firebase-init.js?v=permissions-2"></script>
+  <script src="admin-panel.js?v=permissions-2"></script>
+  <script src="watchlist-storage.js"></script>
+  <script src="steam-extra-catalog.js"></script>
+  <script src="wikidata-extra-catalog.js"></script>
+  <script src="game-visual-refresh.js?v=personal-visuals-1"></script>
+  <script src="data-firebase.js"></script>
+  <script src="data-page.js"></script>
+</body>
+</html>
+

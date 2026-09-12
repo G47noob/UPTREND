@@ -1,0 +1,114 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPTREND - Ratings</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="styles.css?v=visual-gap-2" />
+</head>
+<body>
+  <div class="page-shell">
+    <div class="bg-streaks" aria-hidden="true"></div>
+    <nav class="nav">
+      <a href="home.html" class="brand-link flex items-center gap-3 no-underline">
+        <span class="brand-mark" aria-hidden="true"><img src="assets/logo.png" alt=""></span>
+        <span class="font-black text-xl brand-wordmark">UPTREND</span>
+      </a>
+      <div class="desktop-links flex items-center gap-7">
+        <a class="nav-link" href="home.html">Home</a>
+        <a class="nav-link" href="games.html">Games</a>
+        <a class="nav-link" href="watchlist.html">Watchlist</a>
+        <a class="nav-link" href="analytics.html">Analytics</a>
+        <a class="nav-link" href="trends.html">Trends</a>
+        <a class="nav-link" href="data.html">Data</a>
+        <a class="nav-link active" href="ratings.html">Ratings</a>
+        <a class="nav-link" href="profile.html">About</a>
+        <a class="nav-link" href="user.html">User</a>
+        <a class="nav-link" href="auth.html">Login</a>
+      </div>
+    </nav>
+
+    <main class="section">
+      <div class="flex flex-wrap items-end justify-between gap-5">
+        <div>
+          <span class="eyebrow"><i class="fa-solid fa-star"></i> Community ratings</span>
+          <h1 class="mt-5 mb-3 text-5xl font-black">See what people think about UPTREND</h1>
+          <p class="lead">Everyone can read the star ratings and comments. Only people with accounts can post a rating and a comment.</p>
+        </div>
+        <div class="rating-summary">
+          <strong id="ratingsAverage">0.0 stars</strong>
+          <span id="ratingsCount">No ratings yet</span>
+          <span class="sample-data-note">Includes data gathered from users</span>
+        </div>
+      </div>
+
+      <section class="panel mt-8">
+        <div class="comments-layout">
+          <div>
+            <div class="comment-filter-bar">
+              <div>
+                <h2 class="m-0 text-xl font-black">Community comments</h2>
+                <p id="commentSafetyMeta" class="support-text m-0 mt-1">Showing safe comments.</p>
+              </div>
+              <div class="field comment-safety-field">
+                <label for="commentSafetyFilter">Comment safety</label>
+                <select id="commentSafetyFilter" class="select">
+                  <option value="safe">Safe only</option>
+                  <option value="both">Safe + flagged</option>
+                </select>
+              </div>
+            </div>
+            <div id="ratingsEmpty" class="card">
+              <h3 class="m-0 text-xl font-black">No ratings yet</h3>
+              <p class="support-text mb-0 mt-3">Once people rate UPTREND, the full thread will show up here.</p>
+            </div>
+            <div id="ratingsList" class="comments-list"></div>
+          </div>
+
+          <div class="comment-composer">
+            <p id="ratingsLoginPrompt" class="support-text m-0">Log in to leave a rating and comment. Everyone can still read what people wrote.</p>
+            <div class="rating-stars mt-5" role="group" aria-label="Rate UPTREND from one to five stars">
+              <button class="rating-star" type="button" data-rating-star="1" aria-label="Rate 1 star"><i class="fa-regular fa-star"></i></button>
+              <button class="rating-star" type="button" data-rating-star="2" aria-label="Rate 2 stars"><i class="fa-regular fa-star"></i></button>
+              <button class="rating-star" type="button" data-rating-star="3" aria-label="Rate 3 stars"><i class="fa-regular fa-star"></i></button>
+              <button class="rating-star" type="button" data-rating-star="4" aria-label="Rate 4 stars"><i class="fa-regular fa-star"></i></button>
+              <button class="rating-star" type="button" data-rating-star="5" aria-label="Rate 5 stars"><i class="fa-regular fa-star"></i></button>
+            </div>
+            <div class="field mt-5">
+              <label for="ratingComment">Comment</label>
+              <textarea id="ratingComment" class="input comment-textarea" rows="6" placeholder="Share what felt strong, what could improve, or why you gave this rating."></textarea>
+            </div>
+            <button id="postRatingButton" class="btn-primary mt-4" type="button"><i class="fa-solid fa-paper-plane"></i> Post rating</button>
+            <p id="ratingsStatus" class="support-text mt-4 account-status"></p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+    <footer class="site-footer">
+      <span>&copy; 2026 UPTREND. Designed and developed by Owen Wang.</span>
+      <span>Game discovery, trend analytics, and player-focused recommendations.</span>
+    </footer>
+  </div>
+
+  <script src="firebase-web-config.js"></script>
+  <script src="firebase-seed-data.js"></script>
+  <script src="firebase-init.js?v=permissions-2"></script>
+  <script src="admin-panel.js?v=permissions-2"></script>
+  <script src="watchlist-storage.js"></script>
+  <script src="sample-ratings-data.js?v=5"></script>
+  <script src="avatar-utils.js"></script>
+  <script src="ratings-page.js"></script>
+</body>
+</html>
+

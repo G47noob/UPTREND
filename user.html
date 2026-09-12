@@ -1,0 +1,179 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPTREND - User</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="styles.css?v=visual-gap-2" />
+</head>
+<body data-auth-mode="user">
+  <div class="page-shell">
+    <div class="bg-streaks" aria-hidden="true"></div>
+    <nav class="nav">
+      <a href="home.html" class="brand-link flex items-center gap-3 no-underline">
+        <span class="brand-mark" aria-hidden="true"><img src="assets/logo.png" alt=""></span>
+        <span class="font-black text-xl brand-wordmark">UPTREND</span>
+      </a>
+      <div class="desktop-links flex items-center gap-7">
+        <a class="nav-link" href="home.html">Home</a>
+        <a class="nav-link" href="games.html">Games</a>
+        <a class="nav-link" href="watchlist.html">Watchlist</a>
+        <a class="nav-link" href="analytics.html">Analytics</a>
+        <a class="nav-link" href="trends.html">Trends</a>
+        <a class="nav-link" href="data.html">Data</a>
+        <a class="nav-link" href="ratings.html">Ratings</a>
+        <a class="nav-link" href="profile.html">About</a>
+        <a class="nav-link active" href="user.html">User</a>
+        <a class="nav-link" href="auth.html">Login</a>
+      </div>
+    </nav>
+
+    <main class="section">
+      <div class="flex flex-wrap items-end justify-between gap-5">
+        <div>
+          <span class="eyebrow"><i class="fa-solid fa-user-gear"></i> User account</span>
+          <h1 class="mt-5 mb-3 text-5xl font-black">Customize your UPTREND user</h1>
+          <p id="authSummary" class="lead">Log in to edit your profile, profile picture, connected platforms, and owned games list.</p>
+        </div>
+        <span id="authBadge" class="pill pill-blue">Guest mode</span>
+      </div>
+
+      <section class="panel mt-8">
+        <p id="userProfilePrompt" class="support-text user-profile-prompt" hidden>Log in or create an account first, then come back here to customize your user profile.</p>
+
+        <section id="profileSettings" class="profile-settings" hidden>
+          <div id="userProfileCard" class="user-profile-card user-bg-midnight">
+            <div id="profileAvatarPreview" class="profile-avatar-preview" aria-hidden="true">U</div>
+            <div>
+              <span class="eyebrow"><i class="fa-solid fa-id-card"></i> User profile</span>
+              <h3 id="profilePreviewName" class="m-0 mt-2 text-2xl font-black">UPTREND user</h3>
+              <p id="profilePreviewEmail" class="support-text m-0 mt-1">Customize your public look.</p>
+            </div>
+          </div>
+
+          <div class="profile-settings-inline">
+            <div class="profile-fields">
+              <div class="field">
+                <label for="profilePhotoFile">Profile picture</label>
+                <label class="file-upload-control" for="profilePhotoFile">
+                  <span><i class="fa-solid fa-image"></i> Upload photo</span>
+                  <small id="profilePhotoFileName">No file selected</small>
+                </label>
+                <input id="profilePhotoFile" class="sr-only-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+              </div>
+
+              <div class="profile-photo-controls mt-4">
+                <div class="field">
+                  <label for="profilePhotoSize">Photo size <span id="profilePhotoSizeValue">32px</span></label>
+                  <input id="profilePhotoSize" class="range-input" type="range" min="28" max="56" step="2" value="32">
+                </div>
+                <div class="field">
+                  <label for="profilePhotoZoom">Photo zoom <span id="profilePhotoZoomValue">100%</span></label>
+                  <input id="profilePhotoZoom" class="range-input" type="range" min="100" max="180" step="5" value="100">
+                </div>
+                <div class="field">
+                  <label for="profilePhotoFit">Photo fit</label>
+                  <select id="profilePhotoFit" class="select">
+                    <option value="cover">Fill circle</option>
+                    <option value="contain">Fit whole photo</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="profilePhotoPosition">Photo position</label>
+                  <select id="profilePhotoPosition" class="select">
+                    <option value="center">Center</option>
+                    <option value="top">Top</option>
+                    <option value="bottom">Bottom</option>
+                    <option value="left">Left</option>
+                    <option value="right">Right</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field mt-4">
+                <label for="profileNickname">Display name</label>
+                <input id="profileNickname" class="input" type="text" placeholder="Your gamer tag" autocomplete="nickname">
+              </div>
+              <div class="field mt-4">
+                <label for="profileBackground">User background</label>
+                <select id="profileBackground" class="select">
+                  <option value="midnight">Midnight</option>
+                  <option value="neon">Neon</option>
+                  <option value="arcade">Arcade</option>
+                  <option value="forest">Forest</option>
+                  <option value="sunset">Sunset</option>
+                </select>
+              </div>
+              <div class="result-actions mt-5">
+                <button id="saveProfileButton" class="btn-secondary" type="button"><i class="fa-solid fa-user-pen"></i> Save profile</button>
+                <button id="logoutButton" class="result-link" type="button" hidden><i class="fa-solid fa-right-from-bracket"></i> Log out</button>
+              </div>
+            </div>
+          </div>
+
+          <section class="connected-accounts mt-6" aria-label="Connected game accounts">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span class="eyebrow"><i class="fa-solid fa-link"></i> Connected accounts</span>
+                <h3 class="m-0 mt-2 text-2xl font-black">Authentication & connected sites</h3>
+              </div>
+              <span id="platformConnectionCount" class="pill pill-blue">0 connected</span>
+            </div>
+
+            <div id="platformCards" class="platform-card-grid mt-5"></div>
+            <p id="platformStatus" class="support-text platform-status mt-4">Connect a platform, then use the owned-games tools below to save or download your list. Steam may ask you to log in if your game details are private.</p>
+
+            <div class="owned-games-panel mt-5">
+              <div class="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <h4 class="m-0 text-xl font-black">Owned games list</h4>
+                  <p id="ownedGamesSummary" class="support-text m-0 mt-1">0 owned games saved.</p>
+                </div>
+                <div class="result-actions">
+                  <button id="copyWatchlistOwned" class="result-link" type="button"><i class="fa-solid fa-bookmark"></i> Use watchlist</button>
+                  <button id="downloadOwnedJson" class="result-link" type="button"><i class="fa-solid fa-file-code"></i> JSON</button>
+                  <button id="downloadOwnedCsv" class="result-link" type="button"><i class="fa-solid fa-file-csv"></i> CSV</button>
+                </div>
+              </div>
+              <div class="field mt-4">
+                <label for="ownedGamesInput">Import owned games</label>
+                <textarea id="ownedGamesInput" class="input owned-games-input" placeholder="Paste one game per line"></textarea>
+              </div>
+              <div class="result-actions mt-4">
+                <button id="saveOwnedGames" class="btn-secondary" type="button"><i class="fa-solid fa-cloud-arrow-up"></i> Save owned list</button>
+                <button id="clearOwnedGames" class="result-link" type="button"><i class="fa-solid fa-trash"></i> Clear</button>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <p id="accountStatus" class="support-text mt-4 account-status"></p>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <span>&copy; 2026 UPTREND. Designed and developed by Owen Wang.</span>
+      <span>Game discovery, trend analytics, and player-focused recommendations.</span>
+    </footer>
+  </div>
+
+  <script src="firebase-web-config.js"></script>
+  <script src="firebase-seed-data.js"></script>
+  <script src="firebase-init.js?v=permissions-2"></script>
+  <script src="admin-panel.js?v=permissions-2"></script>
+  <script src="watchlist-storage.js"></script>
+  <script src="avatar-utils.js"></script>
+  <script src="profile-auth.js?v=permissions-2"></script>
+  <script src="platform-connections.js"></script>
+</body>
+</html>
+

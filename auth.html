@@ -1,0 +1,106 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPTREND - Sign In</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="styles.css?v=visual-gap-2" />
+</head>
+<body>
+  <div class="page-shell">
+    <div class="bg-streaks" aria-hidden="true"></div>
+    <nav class="nav">
+      <a href="home.html" class="brand-link flex items-center gap-3 no-underline">
+        <span class="brand-mark" aria-hidden="true"><img src="assets/logo.png" alt=""></span>
+        <span class="font-black text-xl brand-wordmark">UPTREND</span>
+      </a>
+      <div class="desktop-links flex items-center gap-7">
+        <a class="nav-link" href="home.html">Home</a>
+        <a class="nav-link" href="games.html">Games</a>
+        <a class="nav-link" href="watchlist.html">Watchlist</a>
+        <a class="nav-link" href="analytics.html">Analytics</a>
+        <a class="nav-link" href="trends.html">Trends</a>
+        <a class="nav-link" href="data.html">Data</a>
+        <a class="nav-link" href="ratings.html">Ratings</a>
+        <a class="nav-link" href="profile.html">About</a>
+        <a class="nav-link" href="user.html">User</a>
+        <a class="nav-link active" href="auth.html">Login</a>
+      </div>
+    </nav>
+
+    <main class="section auth-section">
+      <div class="auth-shell">
+        <section class="auth-copy">
+          <span class="eyebrow"><i class="fa-solid fa-lock"></i> Account access</span>
+          <h1 class="hero-title auth-title">Save your watchlist and keep your signals synced</h1>
+          <p class="lead auth-lead">Create your UPTREND account once, then come back anytime to log in with the same email and password. Firebase stores the account, and your watchlist can follow you when you sign in.</p>
+        </section>
+
+        <section class="panel auth-panel">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 class="m-0 text-3xl font-black">Welcome back</h2>
+              <p id="authSummary" class="support-text m-0 mt-2">Create an account or log in to sync watchlists and game signals.</p>
+            </div>
+            <span id="authBadge" class="pill pill-blue">Guest mode</span>
+          </div>
+
+          <div class="auth-tabs mt-6" role="tablist" aria-label="Authentication mode">
+            <button id="signupTab" class="auth-tab active" type="button" data-auth-mode="signup" aria-selected="true">Sign up</button>
+            <button id="loginTab" class="auth-tab" type="button" data-auth-mode="login" aria-selected="false">Log in</button>
+          </div>
+
+          <form id="accountForm" class="mt-6 auth-form" onsubmit="return false;">
+            <div id="authCredentials">
+              <div class="field" id="nicknameField">
+                <label for="accountNickname">Nickname</label>
+                <input id="accountNickname" class="input" type="text" placeholder="UPTREND user" autocomplete="nickname">
+              </div>
+              <div class="field">
+                <label for="accountEmail">Email</label>
+                <input id="accountEmail" class="input" type="email" placeholder="you@example.com" autocomplete="email">
+              </div>
+              <div class="field">
+                <label for="accountPassword">Password</label>
+                <input id="accountPassword" class="input" type="password" placeholder="Enter your password" autocomplete="current-password">
+              </div>
+            </div>
+
+            <div class="result-actions mt-6">
+              <button id="signupAction" class="btn-primary" type="button" data-account-action="signup"><i class="fa-solid fa-user-plus"></i> Create account</button>
+              <button id="loginAction" class="btn-primary" type="button" data-account-action="login" hidden><i class="fa-solid fa-right-to-bracket"></i> Log in</button>
+              <button id="logoutButton" class="btn-secondary" type="button" hidden><i class="fa-solid fa-right-from-bracket"></i> Log out</button>
+            </div>
+          </form>
+
+          <p id="accountStatus" class="support-text mt-4 account-status"></p>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <span>&copy; 2026 UPTREND. Designed and developed by Owen Wang.</span>
+      <span>Game discovery, trend analytics, and player-focused recommendations.</span>
+    </footer>
+  </div>
+
+  <script src="firebase-web-config.js"></script>
+  <script src="firebase-seed-data.js"></script>
+  <script src="firebase-init.js?v=permissions-2"></script>
+  <script src="admin-panel.js?v=permissions-2"></script>
+  <script src="watchlist-storage.js"></script>
+  <script src="avatar-utils.js"></script>
+  <script src="profile-auth.js?v=permissions-2"></script>
+  <script src="auth-page.js"></script>
+</body>
+</html>
+

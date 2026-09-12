@@ -1,0 +1,6 @@
+.firebase/
+.firebaserc.local
+node_modules/
+steam-games-appid.json
+wikidata-games*.json
+*.log

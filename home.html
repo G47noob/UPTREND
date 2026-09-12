@@ -1,0 +1,205 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPTREND - Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="styles.css?v=visual-gap-2" />
+</head>
+<body>
+  <div class="page-shell">
+    <div class="bg-streaks" aria-hidden="true"></div>
+    <nav class="nav">
+      <a href="home.html" class="brand-link flex items-center gap-3 no-underline">
+        <span class="brand-mark" aria-hidden="true"><img src="assets/logo.png" alt=""></span>
+        <span class="font-black text-xl brand-wordmark">UPTREND</span>
+      </a>
+      <div class="desktop-links flex items-center gap-7">
+        <a class="nav-link active" href="home.html">Home</a>
+        <a class="nav-link" href="games.html">Games</a>
+        <a class="nav-link" href="watchlist.html">Watchlist</a>
+        <a class="nav-link" href="analytics.html">Analytics</a>
+        <a class="nav-link" href="trends.html">Trends</a>
+        <a class="nav-link" href="data.html">Data</a>
+        <a class="nav-link" href="ratings.html">Ratings</a>
+        <a class="nav-link" href="profile.html">About</a>
+        <a class="nav-link" href="user.html">User</a>
+        <a class="nav-link" href="auth.html">Login</a>
+      </div>
+    </nav>
+
+    <main class="home-main">
+      <section class="section">
+        <div>
+          <h1 class="hero-title">Find games worth playing next</h1>
+          <p class="lead hero-lead">UPTREND brings game data, prices, ratings, trends, store links, and player activity into one place so finding the right game is faster.</p>
+          <a class="btn-primary hero-login-button mt-5" href="auth.html"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+        </div>
+      </section>
+
+      <section class="section pt-0">
+        <div id="topGamesBanner" class="top-games-banner force-motion mb-6" aria-label="Rolling banner of popular games across Steam, Epic, and Xbox" data-ready="true">
+          <div id="topGamesTrack" class="top-games-track">
+            <a class="top-game-slide" href="https://store.epicgames.com/en-US/p/fortnite" target="_blank" rel="noreferrer">
+              <img src="https://cdn2.unrealengine.com/fortnite-og-social-1920x1080-a5adda66fab9.jpg" alt="Fortnite artwork">
+              <div class="top-game-overlay"><div class="top-game-meta"><span class="pill pill-blue">#1</span></div><h3>Fortnite</h3></div>
+            </a>
+            <a class="top-game-slide" href="https://www.xbox.com/en-US/games/store/minecraft/9MVXMVT8ZKWC" target="_blank" rel="noreferrer">
+              <img src="https://cdn.mos.cms.futurecdn.net/v2/t%3A0%2Cl%3A448%2Ccw%3A1152%2Cch%3A1152%2Cq%3A80%2Cw%3A1152/rpPGiw7RjFaeJCCDBC4Bna.jpg" alt="Minecraft artwork">
+              <div class="top-game-overlay"><div class="top-game-meta"><span class="pill pill-green">#2</span></div><h3>Minecraft</h3></div>
+            </a>
+            <a class="top-game-slide" href="https://www.xbox.com/en-US/games/store/roblox/9NBLGGGZM6WM" target="_blank" rel="noreferrer">
+              <img src="https://nie.res.netease.com/r/pic/20220114/f4243950-894d-4dea-acd9-a2b790b2de8f.png" alt="Roblox artwork">
+              <div class="top-game-overlay"><div class="top-game-meta"><span class="pill pill-amber">#3</span></div><h3>Roblox</h3></div>
+            </a>
+            <a class="top-game-slide" href="https://www.xbox.com/en-US/games/call-of-duty" target="_blank" rel="noreferrer">
+              <img src="https://cdn.akamai.steamstatic.com/steam/apps/4783780/header.jpg" alt="Call of Duty artwork">
+              <div class="top-game-overlay"><div class="top-game-meta"><span class="pill pill-rose">#4</span></div><h3>Call of Duty</h3></div>
+            </a>
+            <a class="top-game-slide" href="https://store.steampowered.com/app/730/CounterStrike_2/" target="_blank" rel="noreferrer">
+              <img src="https://cdn.akamai.steamstatic.com/steam/apps/730/header.jpg" alt="Counter-Strike 2 artwork">
+              <div class="top-game-overlay"><div class="top-game-meta"><span class="pill pill-blue">#5</span></div><h3>Counter-Strike 2</h3></div>
+            </a>
+            <a class="top-game-slide" href="https://store.steampowered.com/app/570/Dota_2/" target="_blank" rel="noreferrer">
+              <img src="https://cdn.akamai.steamstatic.com/steam/apps/570/header.jpg" alt="Dota 2 artwork">
+              <div class="top-game-overlay"><div class="top-game-meta"><span class="pill pill-green">#6</span></div><h3>Dota 2</h3></div>
+            </a>
+            <a class="top-game-slide" href="https://store.steampowered.com/app/578080/PUBG_BATTLEGROUNDS/" target="_blank" rel="noreferrer">
+              <img src="https://cdn.akamai.steamstatic.com/steam/apps/578080/header.jpg" alt="PUBG: BATTLEGROUNDS artwork">
+              <div class="top-game-overlay"><div class="top-game-meta"><span class="pill pill-amber">#7</span></div><h3>PUBG: BATTLEGROUNDS</h3></div>
+            </a>
+            <a class="top-game-slide" href="https://store.steampowered.com/app/2676230/FiveM/" target="_blank" rel="noreferrer">
+              <img src="https://cdn.akamai.steamstatic.com/steam/apps/2676230/header.jpg" alt="FiveM artwork">
+              <div class="top-game-overlay"><div class="top-game-meta"><span class="pill pill-rose">#8</span></div><h3>FiveM</h3></div>
+            </a>
+            <a class="top-game-slide" href="https://store.steampowered.com/app/1623730/Palworld/" target="_blank" rel="noreferrer">
+              <img src="https://cdn.akamai.steamstatic.com/steam/apps/1623730/header.jpg" alt="Palworld artwork">
+              <div class="top-game-overlay"><div class="top-game-meta"><span class="pill pill-blue">#9</span></div><h3>Palworld</h3></div>
+            </a>
+            <a class="top-game-slide" href="https://store.epicgames.com/en-US/p/rocket-league" target="_blank" rel="noreferrer">
+              <img src="https://m.media-amazon.com/images/M/MV5BYWU1NTk0YTItOWZkNi00YTllLWIzOTUtMGQ3NDMzMzBlMDg2XkEyXkFqcGc%40._V1_.jpg" alt="Rocket League artwork">
+              <div class="top-game-overlay"><div class="top-game-meta"><span class="pill pill-green">#10</span></div><h3>Rocket League</h3></div>
+            </a>
+            <a class="top-game-slide" href="https://store.epicgames.com/en-US/p/fortnite" target="_blank" rel="noreferrer" aria-hidden="true">
+              <img src="https://cdn2.unrealengine.com/fortnite-og-social-1920x1080-a5adda66fab9.jpg" alt="">
+              <div class="top-game-overlay"><div class="top-game-meta"><span class="pill pill-blue">#1</span></div><h3>Fortnite</h3></div>
+            </a>
+            <a class="top-game-slide" href="https://www.xbox.com/en-US/games/store/minecraft/9MVXMVT8ZKWC" target="_blank" rel="noreferrer" aria-hidden="true">
+              <img src="https://cdn.mos.cms.futurecdn.net/v2/t%3A0%2Cl%3A448%2Ccw%3A1152%2Cch%3A1152%2Cq%3A80%2Cw%3A1152/rpPGiw7RjFaeJCCDBC4Bna.jpg" alt="">
+              <div class="top-game-overlay"><div class="top-game-meta"><span class="pill pill-green">#2</span></div><h3>Minecraft</h3></div>
+            </a>
+            <a class="top-game-slide" href="https://www.xbox.com/en-US/games/store/roblox/9NBLGGGZM6WM" target="_blank" rel="noreferrer" aria-hidden="true">
+              <img src="https://nie.res.netease.com/r/pic/20220114/f4243950-894d-4dea-acd9-a2b790b2de8f.png" alt="">
+              <div class="top-game-overlay"><div class="top-game-meta"><span class="pill pill-amber">#3</span></div><h3>Roblox</h3></div>
+            </a>
+            <a class="top-game-slide" href="https://www.xbox.com/en-US/games/call-of-duty" target="_blank" rel="noreferrer" aria-hidden="true">
+              <img src="https://cdn.akamai.steamstatic.com/steam/apps/4783780/header.jpg" alt="">
+              <div class="top-game-overlay"><div class="top-game-meta"><span class="pill pill-rose">#4</span></div><h3>Call of Duty</h3></div>
+            </a>
+            <a class="top-game-slide" href="https://store.steampowered.com/app/730/CounterStrike_2/" target="_blank" rel="noreferrer" aria-hidden="true">
+              <img src="https://cdn.akamai.steamstatic.com/steam/apps/730/header.jpg" alt="">
+              <div class="top-game-overlay"><div class="top-game-meta"><span class="pill pill-blue">#5</span></div><h3>Counter-Strike 2</h3></div>
+            </a>
+            <a class="top-game-slide" href="https://store.steampowered.com/app/570/Dota_2/" target="_blank" rel="noreferrer" aria-hidden="true">
+              <img src="https://cdn.akamai.steamstatic.com/steam/apps/570/header.jpg" alt="">
+              <div class="top-game-overlay"><div class="top-game-meta"><span class="pill pill-green">#6</span></div><h3>Dota 2</h3></div>
+            </a>
+            <a class="top-game-slide" href="https://store.steampowered.com/app/578080/PUBG_BATTLEGROUNDS/" target="_blank" rel="noreferrer" aria-hidden="true">
+              <img src="https://cdn.akamai.steamstatic.com/steam/apps/578080/header.jpg" alt="">
+              <div class="top-game-overlay"><div class="top-game-meta"><span class="pill pill-amber">#7</span></div><h3>PUBG: BATTLEGROUNDS</h3></div>
+            </a>
+            <a class="top-game-slide" href="https://store.steampowered.com/app/2676230/FiveM/" target="_blank" rel="noreferrer" aria-hidden="true">
+              <img src="https://cdn.akamai.steamstatic.com/steam/apps/2676230/header.jpg" alt="">
+              <div class="top-game-overlay"><div class="top-game-meta"><span class="pill pill-rose">#8</span></div><h3>FiveM</h3></div>
+            </a>
+            <a class="top-game-slide" href="https://store.steampowered.com/app/1623730/Palworld/" target="_blank" rel="noreferrer" aria-hidden="true">
+              <img src="https://cdn.akamai.steamstatic.com/steam/apps/1623730/header.jpg" alt="">
+              <div class="top-game-overlay"><div class="top-game-meta"><span class="pill pill-blue">#9</span></div><h3>Palworld</h3></div>
+            </a>
+            <a class="top-game-slide" href="https://store.epicgames.com/en-US/p/rocket-league" target="_blank" rel="noreferrer" aria-hidden="true">
+              <img src="https://m.media-amazon.com/images/M/MV5BYWU1NTk0YTItOWZkNi00YTllLWIzOTUtMGQ3NDMzMzBlMDg2XkEyXkFqcGc%40._V1_.jpg" alt="">
+              <div class="top-game-overlay"><div class="top-game-meta"><span class="pill pill-green">#10</span></div><h3>Rocket League</h3></div>
+            </a>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <span class="pill pill-blue"><i class="fa-solid fa-fire"></i> Trending now</span>
+            <h3 class="mt-4 text-2xl font-black">Trending games to watch</h3>
+            <p class="support-text leading-7">Jump into games with strong player activity, store visibility, and current momentum.</p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <a class="result-link primary" href="games.html?forecast=Rising"><i class="fa-solid fa-arrow-trend-up"></i> Rising games</a>
+            </div>
+          </article>
+          <article class="card">
+            <span class="pill pill-green"><i class="fa-solid fa-tags"></i> Deals & free games</span>
+            <h3 class="mt-4 text-2xl font-black">Find games you can try fast</h3>
+            <p class="support-text leading-7">Browse free-to-play games, discounted titles, and store pages with one click.</p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <a class="result-link primary" href="games.html?free=true"><i class="fa-solid fa-circle-dollar-to-slot"></i> Free games</a>
+              <a class="result-link" href="games.html?discounted=true"><i class="fa-solid fa-percent"></i> Discounts</a>
+            </div>
+          </article>
+          <article class="card">
+            <span class="pill pill-rose"><i class="fa-solid fa-compass"></i> Browse by genre</span>
+            <h3 class="mt-4 text-2xl font-black">Start with what you like</h3>
+            <p class="support-text leading-7">Explore survival, shooters, RPGs, and other categories without opening a complex dashboard.</p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <a class="result-link primary" href="games.html?genre=Survival"><i class="fa-solid fa-dragon"></i> Survival</a>
+              <a class="result-link" href="games.html?genre=Shooter"><i class="fa-solid fa-crosshairs"></i> Shooters</a>
+            </div>
+          </article>
+        </div>
+
+        <section class="panel mt-6 home-rating-panel">
+          <a class="home-rating-link" href="ratings.html" aria-label="Open UPTREND website ratings and reviews">
+            <div>
+              <span class="eyebrow"><i class="fa-solid fa-star"></i> Community rating</span>
+              <h2 class="m-0 mt-4 text-3xl font-black">UPTREND Website Rating</h2>
+            </div>
+            <div class="rating-summary">
+              <strong id="homeRatingValue">0.0 stars</strong>
+              <span id="homeRatingCount">No ratings yet</span>
+              <span class="sample-data-note">Includes data gathered from users</span>
+            </div>
+            <i class="fa-solid fa-arrow-right home-rating-arrow" aria-hidden="true"></i>
+          </a>
+          <div class="home-comments-preview mt-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h3 class="m-0 text-xl font-black">Top 5 Comments</h3>
+              <a class="result-link" href="ratings.html"><i class="fa-regular fa-comments"></i> All reviews</a>
+            </div>
+            <div id="homeTopComments" class="home-comments-list mt-4"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <span>&copy; 2026 UPTREND. Designed and developed by Owen Wang.</span>
+      <span>Game discovery, trend analytics, and player-focused recommendations.</span>
+    </footer>
+  </div>
+  <script src="firebase-web-config.js"></script>
+  <script src="firebase-seed-data.js"></script>
+  <script src="game-visual-refresh.js?v=personal-visuals-1"></script>
+  <script src="firebase-init.js?v=permissions-2"></script>
+  <script src="admin-panel.js?v=permissions-2"></script>
+  <script src="watchlist-storage.js"></script>
+  <script src="sample-ratings-data.js?v=4"></script>
+  <script src="avatar-utils.js"></script>
+  <script src="home-rating-summary.js"></script>
+  <script src="home-top-games.js?v=5"></script>
+</body>
+</html>
+
+
